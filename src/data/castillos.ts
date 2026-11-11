@@ -16,7 +16,9 @@ import jadraque from "@/assets/castillos/jadraque.jpg";
 import jadraque2 from "@/assets/castillos/jadraque-2.jpg";
 import manzanares from "@/assets/castillos/manzanares.jpg";
 import sanServando from "@/assets/castillos/san-servando.jpg";
+import sanServando2 from "@/assets/castillos/san-servando-2.jpg";
 import torija from "@/assets/castillos/torija.jpg";
+import torija2 from "@/assets/castillos/torija-2.jpg";
 import cuellar from "@/assets/castillos/cuellar.jpg";
 import malpica from "@/assets/castillos/malpica.jpg";
 import maqueda from "@/assets/castillos/maqueda.jpg";
@@ -25,8 +27,10 @@ import escalona from "@/assets/castillos/escalona.jpg";
 import penasNegras from "@/assets/castillos/penas-negras.jpg";
 import laMota from "@/assets/castillos/la-mota.jpg";
 import laCoracera from "@/assets/castillos/la-coracera.jpg";
+import laCoracera2 from "@/assets/castillos/la-coracera-2.jpg";
 import alcazarSegovia from "@/assets/castillos/alcazar-segovia.jpg";
 import villaviciosaOdon from "@/assets/castillos/villaviciosa-odon.jpg";
+import villaviciosaOdon2 from "@/assets/castillos/villaviciosa-odon-2.jpg";
 import magalia from "@/assets/castillos/magalia.jpg";
 import magalia2 from "@/assets/castillos/magalia-2.jpg";
 import monreal from "@/assets/castillos/monreal.jpg";
@@ -42,6 +46,7 @@ import villalba from "@/assets/castillos/villalba.jpg";
 import villalba2 from "@/assets/castillos/villalba-2.jpg";
 import penafiel from "@/assets/castillos/penafiel.jpg";
 import galveDeSorbe from "@/assets/castillos/galve-de-sorbe.jpg";
+import galveDeSorbe2 from "@/assets/castillos/galve-de-sorbe-2.jpg";
 import almonacidDeToledo from "@/assets/castillos/almonacid-de-toledo.jpg";
 import punoenrostro from "@/assets/castillos/punoenrostro.jpg";
 import punoenrostro2 from "@/assets/castillos/punoenrostro-2.jpg";
@@ -926,6 +931,7 @@ export const CASTILLOS: Castillo[] = [
     descripcionBreve:
       "Fortaleza mudéjar a las puertas de Toledo, vigía perpetuo del Tajo frente al Alcázar.",
     imagen: sanServando,
+    galeria: [sanServando2],
     coordenadas: [39.860417, -4.0156],
     acceso: "exterior",
     precio: "gratuito",
@@ -964,6 +970,7 @@ export const CASTILLOS: Castillo[] = [
     descripcionBreve:
       "Fortaleza templaria de planta cuadrada, hoy sede del museo dedicado al viaje cervantino de Cela.",
     imagen: torija,
+    galeria: [torija2],
     coordenadas: [40.743181, -3.03155],
     acceso: "interior",
     precio: "de-pago",
@@ -1224,6 +1231,7 @@ export const CASTILLOS: Castillo[] = [
     descripcionBreve:
       "Fortaleza granítica de Don Álvaro de Luna en San Martín de Valdeiglesias, al pie de Gredos.",
     imagen: laCoracera,
+    galeria: [laCoracera2],
     coordenadas: [40.36275, -4.401475],
     acceso: "exterior",
     precio: "gratuito",
@@ -1263,6 +1271,7 @@ export const CASTILLOS: Castillo[] = [
     descripcionBreve:
       "Fortaleza palaciega del siglo XV reconstruida tras un incendio, hoy archivo militar en plena sierra oeste madrileña.",
     imagen: villaviciosaOdon,
+    galeria: [villaviciosaOdon2],
     coordenadas: [40.357392, -3.896422],
     acceso: "interior",
     precio: "de-pago",
@@ -1823,6 +1832,7 @@ export const CASTILLOS: Castillo[] = [
     descripcionBreve:
       "Fortaleza señorial en plena Sierra Norte de Guadalajara, con poderosa torre del homenaje sobre praderas de alta montaña.",
     imagen: galveDeSorbe,
+    galeria: [galveDeSorbe2],
     coordenadas: [41.226983, -3.186208],
     acceso: "exterior",
     precio: "gratuito",
