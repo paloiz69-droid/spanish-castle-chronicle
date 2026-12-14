@@ -256,10 +256,10 @@ export const APARCAMIENTOS: OpcionInfo<TipoAparcamiento>[] = [
   },
 ];
 
-export const getAccesoInfo = (slug?: TipoAcceso) =>
-  slug ? ACCESOS.find((a) => a.slug === slug) : undefined;
-export const getPrecioInfo = (slug?: TipoPrecio) =>
-  slug ? PRECIOS.find((p) => p.slug === slug) : undefined;
+export const getAccesoInfo = (slug?: TipoAcceso, detalle?: OpcionInfo<TipoAcceso>) =>
+  detalle ?? (slug ? ACCESOS.find((a) => a.slug === slug) : undefined);
+export const getPrecioInfo = (slug?: TipoPrecio, detalle?: OpcionInfo<TipoPrecio>) =>
+  detalle ?? (slug ? PRECIOS.find((p) => p.slug === slug) : undefined);
 export const getAparcamientoInfo = (slug?: TipoAparcamiento) =>
   slug ? APARCAMIENTOS.find((p) => p.slug === slug) : undefined;
 
@@ -300,8 +300,11 @@ export interface Castillo {
   // === Información práctica para la visita (todos los campos opcionales) ===
   /** Tipo de acceso al castillo. */
   acceso?: TipoAcceso;
+  /** Distintivo específico de visita, sin alterar las opciones globales. */
+  accesoInfo?: OpcionInfo<TipoAcceso>;
   /** Coste de la visita. */
   precio?: TipoPrecio;
+  precioInfo?: OpcionInfo<TipoPrecio>;
   /** Disponibilidad de aparcamiento. */
   aparcamiento?: TipoAparcamiento;
   /** Texto libre con indicaciones de cómo llegar. */
@@ -360,6 +363,7 @@ export interface InformacionVisita {
 /** Dato de contacto oficial verificado con su fuente. */
 export interface ContactoTelefono {
   valor: string;
+  enlace?: string;
   /** Etiqueta opcional: "Oficina de Turismo", "Castillo", "Ayuntamiento"… */
   tipo?: string;
 }
@@ -369,6 +373,7 @@ export interface ContactoOficial {
   telefonoSecundario?: ContactoTelefono;
   email?: string;
   webOficial?: string;
+  webOficialLabel?: string;
   reservasUrl?: string;
   horarioAtencion?: string;
   /** Entidad gestora (Ayuntamiento, Fundación, Patronato…). */
@@ -2284,13 +2289,33 @@ export const CASTILLOS: Castillo[] = [
     galeria: [orgaz2, orgaz3, orgaz4],
     coordenadas: [39.647877, -3.87774],
     youtubeUrl: "https://youtu.be/DBUKFMI2hOM",
-    acceso: "exterior",
-    precio: "gratuito",
+    acceso: "interior",
+    accesoInfo: {
+      slug: "interior",
+      emoji: "🟢",
+      label: "Interior con visita guiada y reserva previa",
+      descripcion: "Visita con guía, aforo limitado y reserva previa.",
+      color: "#22c55e",
+    },
+    precioInfo: {
+      slug: "de-pago",
+      emoji: "💶",
+      label: "Consultar tarifas",
+      descripcion: "Consulta las tarifas vigentes de la visita guiada con la Oficina de Turismo de Orgaz.",
+      color: "#3b82f6",
+    },
     aparcamiento: "disponible",
     comoLlegar:
       "Situado en el centro de la villa de Orgaz (Toledo), junto a la plaza del castillo. Acceso desde la N-401 Toledo–Ciudad Real; aparcamiento en las calles y plazas del entorno inmediato.",
     infoPractica:
-      "El exterior del recinto puede recorrerse libremente durante todo el año. El interior se abre en visitas concertadas y durante actividades culturales organizadas por el Ayuntamiento.",
+      "El exterior puede recorrerse por libre. El interior se visita con guía, aforo limitado y reserva previa. Consulta los horarios y las tarifas vigentes con la Oficina de Turismo de Orgaz.",
+    contactoOficial: {
+      gestor: "Oficina de Turismo de Orgaz",
+      telefono: { valor: "661 939 546", enlace: "tel:+34661939546" },
+      email: "visitasorgaz@gmail.com",
+      webOficial: "https://www.ayto-orgaz.es/monumentos.php",
+      webOficialLabel: "Información oficial de visitas",
+    },
     historia:
       "El castillo de Orgaz es un palacio-fortaleza levantado en el siglo XIV por los señores de Orgaz, linaje ligado a la ciudad de Toledo y conocido por don Gonzalo Ruiz de Toledo, el célebre señor de Orgaz inmortalizado por El Greco. Presenta planta cuadrangular con torres en los ángulos —la del homenaje de mayor porte— y lienzos coronados por adarve almenado, con un patio interior porticado que revela su doble condición de residencia señorial y edificio defensivo. Su fábrica de mampostería y sillería fue reformada en los siglos XV y XVI, cuando el conjunto se adaptó a las necesidades palaciegas de la nobleza castellana. Tras siglos de usos diversos, las intervenciones contemporáneas han consolidado muros, cubiertas y almenado, devolviendo al monumento su perfil histórico en el corazón del casco urbano de la villa.",
     cronologia: [

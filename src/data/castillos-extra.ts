@@ -678,7 +678,7 @@ export const ACCESO_POR_SLUG: Record<string, AccesoCastilloInfo> = {
     terreno: ["asfalto"],
     aptoMayores: true,
     aptoFamilias: true,
-    restricciones: "Interior visitable solo en visitas concertadas o actividades culturales.",
+    restricciones: "El exterior puede recorrerse por libre. El interior se visita con guía, aforo limitado y reserva previa. Consulta los horarios y las tarifas vigentes con la Oficina de Turismo de Orgaz.",
   },
 };
 

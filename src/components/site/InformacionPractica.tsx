@@ -35,8 +35,8 @@ function Badge({
 }
 
 export function InformacionPractica({ castillo }: { castillo: Castillo }) {
-  const acceso = getAccesoInfo(castillo.acceso);
-  const precio = getPrecioInfo(castillo.precio);
+  const acceso = getAccesoInfo(castillo.acceso, castillo.accesoInfo);
+  const precio = getPrecioInfo(castillo.precio, castillo.precioInfo);
   const aparcamiento = getAparcamientoInfo(castillo.aparcamiento);
   const [lat, lng] = castillo.coordenadas;
 

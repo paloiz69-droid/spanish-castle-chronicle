@@ -55,7 +55,7 @@ export function InformacionContacto({ castillo }: { castillo: Castillo }) {
             )}
             {c!.telefono && (
               <Row icon={Phone} label={c!.telefono.tipo ? `Teléfono · ${c!.telefono.tipo}` : "Teléfono"}>
-                <a href={`tel:${c!.telefono.valor.replace(/\s+/g, "")}`} className="hover:underline">
+                <a href={c!.telefono.enlace ?? `tel:${c!.telefono.valor.replace(/\s+/g, "")}`} className="hover:underline">
                   {c!.telefono.valor}
                 </a>
               </Row>
@@ -85,14 +85,14 @@ export function InformacionContacto({ castillo }: { castillo: Castillo }) {
               </Row>
             )}
             {c!.webOficial && (
-              <Row icon={Globe} label="Página web oficial">
+              <Row icon={Globe} label={c!.webOficialLabel ?? "Página web oficial"}>
                 <a
                   href={c!.webOficial}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:underline"
                 >
-                  {c!.webOficial.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+                  {c!.webOficialLabel ?? c!.webOficial.replace(/^https?:\/\//, "").replace(/\/$/, "")}
                 </a>
               </Row>
             )}
